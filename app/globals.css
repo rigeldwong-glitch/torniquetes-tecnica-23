@@ -1,0 +1,4 @@
+input, select, button { font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid #d1d5db; }
+button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+button.secondary { background: #e5e7eb; color: #111827; }
+.card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
