@@ -93,7 +93,6 @@ export default function TurnstilePage() {
           placeholder="Escanea la credencial QR…"
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { if (timer.current) clearTimeout(timer.current); register(code); } }}
-          onBlur={() => { const ae = document.activeElement; if (ae && (ae.tagName === "SELECT" || ae.tagName === "BUTTON")) return; setTimeout(() => inputRef.current?.focus(), 100); }}
           style={{ width: "100%", fontSize: 22 }} />
         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
           <button onClick={() => register(code)}>Registrar</button>
