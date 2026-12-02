@@ -1,4 +1,11 @@
-input, select, button { font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid #d1d5db; }
-button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
-button.secondary { background: #e5e7eb; color: #111827; }
-.card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+/* Diseño moderno y ligero: solo CSS, fuente del sistema, sin librerías ni imágenes externas. */
+* { box-sizing: border-box; }
+body { background: #0f172a; color: #f1f5f9; }
+a { color: #38bdf8; }
+input, select, button { font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f1f5f9; }
+input::placeholder { color: #94a3b8; }
+button { background: #38bdf8; color: #0f172a; border: none; cursor: pointer; font-weight: 700; }
+button.secondary { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 16px; box-shadow: none; }
+h1 { font-size: 22px; margin: 8px 0; }
+label { color: #cbd5e1; }

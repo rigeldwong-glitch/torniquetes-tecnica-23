@@ -17,15 +17,21 @@ export default function TurnstilePage() {
   const [auto, setAuto] = useState(true);
   const [status, setStatus] = useState("Listo para escanear.");
   const [last, setLast] = useState<any>(null);
-  const [clock, setClock] = useState("");
+  const [dateStr, setDateStr] = useState("");
+  const [timeStr, setTimeStr] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastKeyAt = useRef(0);
   const busy = useRef(false);
 
   useEffect(() => {
-    const t = setInterval(() => setClock(new Date().toLocaleString("es-MX")), 1000);
-    setClock(new Date().toLocaleString("es-MX"));
+    const updateClock = () => {
+      const now = new Date();
+      setDateStr(now.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+      setTimeStr(now.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    };
+    updateClock();
+    const t = setInterval(updateClock, 1000);
     // ?torniquete=2 en la URL fija el torniquete inicial (acceso directo kiosk por PC).
     const q = Number(new URLSearchParams(window.location.search).get("torniquete"));
     if (q >= 1 && q <= 4) setTurnstile(q);
@@ -71,9 +77,13 @@ export default function TurnstilePage() {
   return (
     <div>
       <h1>Torniquete — Registro de asistencia</h1>
-      <p>{clock} · La RF de Dahua abre el torniquete; aquí solo se registra asistencia.</p>
+      <div style={{ textAlign: "center", margin: "12px 0 4px" }}>
+        <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1 }}>{timeStr}</div>
+        <div style={{ fontSize: 32, fontWeight: 700, textTransform: "capitalize", marginTop: 8 }}>{dateStr}</div>
+      </div>
+      <p style={{ textAlign: "center" }}>La RF de Dahua abre el torniquete; aquí solo se registra asistencia.</p>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <label>Torniquete: <select value={turnstile} onChange={(e) => setTurnstile(Number(e.target.value))}>
+        <label>Torniquete: <select value={turnstile} onChange={(e) => { setTurnstile(Number(e.target.value)); setTimeout(() => inputRef.current?.focus(), 200); }}>
           {[1, 2, 3, 4].map((n) => <option key={n} value={n}>Torniquete {n}</option>)}
         </select></label>
         <label><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Registro automático sin Enter</label>
@@ -83,7 +93,7 @@ export default function TurnstilePage() {
           placeholder="Escanea la credencial QR…"
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { if (timer.current) clearTimeout(timer.current); register(code); } }}
-          onBlur={() => setTimeout(() => inputRef.current?.focus(), 100)}
+          onBlur={() => { const ae = document.activeElement; if (ae && (ae.tagName === "SELECT" || ae.tagName === "BUTTON")) return; setTimeout(() => inputRef.current?.focus(), 100); }}
           style={{ width: "100%", fontSize: 22 }} />
         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
           <button onClick={() => register(code)}>Registrar</button>

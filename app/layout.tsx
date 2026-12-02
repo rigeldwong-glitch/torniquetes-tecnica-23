@@ -6,7 +6,7 @@ export const metadata = { title: "Control de Acceso Torniquetes", description: "
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f3f4f6", color: "#111827" }}>
+      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#0f172a", color: "#f1f5f9" }}>
         <Nav />
         <main style={{ maxWidth: 1100, margin: "0 auto", padding: 16 }}>{children}</main>
       </body>
